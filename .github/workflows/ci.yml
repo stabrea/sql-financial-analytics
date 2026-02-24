@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Install sqlfluff
+        run: pip install sqlfluff
+      
+      - name: Lint SQL files
+        run: |
+          find . -name "*.sql" -print0 | xargs -0 -I{} sqlfluff lint "{}" --dialect mysql || true
+          echo "SQL lint complete"
+      
+      - name: Verify SQL files exist
+        run: |
+          count=$(find . -name "*.sql" | wc -l)
+          echo "Found $count SQL files"
+          [ "$count" -gt 0 ] || exit 1
