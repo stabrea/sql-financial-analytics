@@ -1,3 +1,4 @@
+\![CI](https://github.com/stabrea/sql-financial-analytics/actions/workflows/ci.yml/badge.svg)
 # SQL Financial Analytics
 
 Financial database analytics portfolio demonstrating advanced SQL skills across customer segmentation, transaction analysis, fraud detection, and loan portfolio management.
@@ -37,7 +38,7 @@ customers ──┬── accounts ──── transactions
 - Aggregation: GROUP BY, ROLLUP, HAVING
 - CASE expressions and conditional aggregation
 - Subqueries and correlated subqueries
-- Statistical functions: STDDEV, PERCENT_RANK
+- Statistical functions: STDDES� PERCENT_RANK
 - Date functions: EXTRACT, DATE_TRUNC, interval arithmetic
 - Index-aware query design
 
